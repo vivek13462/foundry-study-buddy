@@ -19,8 +19,8 @@ Microsoft Azure AI Foundry. Each stage adds exactly one concept.
 | 9b  | Skills | Reusable SKILL.md instructions, explicit local injection first | ✅ done |
 | 10  | Agentic workflows | Multi-step agent loop (DIY harness) | ✅ done |
 | 10b | Agent harness & orchestration | Replace the DIY loop with Agent Framework; distinguish tool loops from workflow orchestration | ✅ done |
-| 10c | Multi-agent systems | Sequential Researcher -> Tutor; compare application-owned and service-managed agents | ⬜ next |
-| 10d | A2A | Agent-to-agent protocol across systems (Foundry A2A tool) | ⬜ NEW |
+| 10c | Multi-agent systems | Sequential Researcher -> Tutor; compare application-owned and service-managed agents | ✅ done |
+| 10d | A2A | Discover and invoke a loopback A2A Researcher; compare with Foundry's remote A2A tool | ⬜ next |
 | 11  | Memory | Memory systems (threads/state) | ⬜ |
 | 12  | MCP | Model Context Protocol (tools/data) | ⬜ |
 | 13  | Streaming | Streaming responses | ⬜ |
@@ -32,7 +32,7 @@ Microsoft Azure AI Foundry. Each stage adds exactly one concept.
 | 19  | Fine-tuning vs RAG | When to fine-tune vs retrieve | ⬜ |
 
 ## Decisions
-- Multi-agent: cover BOTH Microsoft Agent Framework and Foundry Connected Agents.
+- Multi-agent: cover Microsoft Agent Framework and current Foundry workflows/A2A. Classic Connected Agents are not available in the new Foundry Agent Service.
 - "Harness" = the agent runtime loop (build by hand, then use Agent Framework).
 - Agent arc runs in order, after RAG (7) and tool calling (8).
 
@@ -42,3 +42,4 @@ Microsoft Azure AI Foundry. Each stage adds exactly one concept.
 - Skill = reusable task instructions, optionally with reference files and scripts; not just a tool.
 - Stage 9b explicitly injects one local skill into a prompt agent. It does not register a Foundry Skills API resource or implement automatic discovery/on-demand loading.
 - Stage 10b uses a basic Agent with two local tools, not the larger Harness preset. Multi-agent orchestration patterns are introduced in Stage 10c.
+- Stage 10d self-hosts an A2A Researcher on loopback; the client validates its response and explicitly passes research to the local Tutor. Foundry's service-side A2A tool requires a reachable, secured endpoint instead.
