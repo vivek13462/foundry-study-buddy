@@ -11,3 +11,6 @@ __pycache__/
 # Azure / secrets
 *.pem
 *.key
+
+# Local learning memory and SQLite sidecar files
+stage11_memory.sqlite3*
