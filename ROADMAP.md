@@ -21,8 +21,8 @@ Microsoft Azure AI Foundry. Each stage adds exactly one concept.
 | 10b | Agent harness & orchestration | Replace the DIY loop with Agent Framework; distinguish tool loops from workflow orchestration | ✅ done |
 | 10c | Multi-agent systems | Sequential Researcher -> Tutor; compare application-owned and service-managed agents | ✅ done |
 | 10d | A2A | Discover and invoke a loopback A2A Researcher; compare with Foundry's remote A2A tool | Implemented; live result not yet reported |
-| 11  | Memory | In-memory session history + explicit SQLite preference + context-provider recall | ⬜ next |
-| 12  | MCP | Model Context Protocol (tools/data) | ⬜ |
+| 11  | Memory | In-memory session history + explicit SQLite preference + context-provider recall | Implemented; live result not yet reported |
+| 12  | MCP | Stdio tool discovery + invocation; Foundry agent reuses preference memory | ⬜ next |
 | 13  | Streaming | Streaming responses | ⬜ |
 | 14  | Caching & latency | Caching, latency optimization | ⬜ |
 | 15  | Guardrails | Guardrails, hallucination mitigation | ⬜ |
